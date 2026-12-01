@@ -4,7 +4,7 @@
     "content": {
         "metaDataVersion": "1.3.0",
         "name": "com.microchip.mcu.vscode.project.pic32cmgc-cnano-rtc-periodic-vscode-harmony",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "displayName": "Using the RTC as a Periodic Counter for PIC32CM GC00 Devices",
         "projectName": "pic32cmgc-cnano-rtc-periodic-vscode-harmony",
         "shortDescription": "This example project uses the PIC32CM GC00 Curiosity Nano board to show how to use the Real-Time Counter (RTC) peripheral as a periodic timer. The RTC is configured to generate an interrupt every 250 milliseconds, triggering the on-board LED0 to toggle.",

@@ -10,23 +10,23 @@
 
 # Using the RTC as a Periodic Counter for PIC32CM GC Devices
 
-This example project uses the PIC32CM GC00 Curiosity Nano + Touch Board to demonstrate how to use the Real-Time Counter (RTC) peripheral as a periodic timer. The RTC is configured to generate an interrupt every 250 ms. A software interrupt handler is used to toggle LED0 on the board.
+This example project uses the PIC32CM GC00 Curiosity Nano + Touch Evaluation Kit to demonstrate how to use the Real-Time Counter (RTC) peripheral as a periodic counter. The RTC is configured to generate an interrupt every 250 ms. An interrupt callback function is used to toggle the LED0 and DEBUG pins on the board.
 
 ## Related Documentation
 
-- [PIC32CM Product Page](https://www.microchip.com/en-us/products/microcontrollers/32-bit-mcus/pic32-sam/pic32cm-gc?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-clock-config-vscode-harmony-github&utm_bu=MCU08)
+- [PIC32CM GC Product Page](https://www.microchip.com/en-us/products/microcontrollers/32-bit-mcus/pic32-sam/pic32cm-gc?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-rtc-periodic-vscode-harmony-github&utm_bu=MCU08)
 
 ## Software Used
 
-- [Visual Studio Code® (VS Code®) v1.142](https://code.visualstudio.com/Download) or newer
-- [MPLAB® Tools for VS Code® Extension Pack v1.2.8](https://www.microchip.com/en-us/tools-resources/develop/mplab-tools-vs-code?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-clock-config-vscode-harmony-github&utm_bu=MCU08) or newer
-   - [MPLAB® Data Visualizer](https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-clock-config-vscode-harmony-github&utm_bu=MCU08)
-- [MPLAB® XC32 v6.00](https://www.microchip.com/en-us/tools-resources/develop/mplab-xc-compilers/xc32?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-clock-config-vscode-harmony-github&utm_bu=MCU08) or newer
+- [Visual Studio® Code (VS Code®) v1.142](https://code.visualstudio.com/Download) or newer
+- [MPLAB® Tools for VS Code® Extension Pack v1.2.8](https://www.microchip.com/en-us/tools-resources/develop/mplab-tools-vs-code?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-rtc-periodic-vscode-harmony-github&utm_bu=MCU08) or newer
+- [MPLAB® Data Visualizer](https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-rtc-periodic-vscode-harmony-github&utm_bu=MCU08)
+- [MPLAB® XC32 Compiler v6.00](https://www.microchip.com/en-us/tools-resources/develop/mplab-xc-compilers/xc32?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-rtc-periodic-vscode-harmony-github&utm_bu=MCU08) or newer
 - [Microchip PIC32CM-GC00 Series Device Support v1.0.27](https://packs.download.microchip.com/#collapse-Microchip-PIC32CM-GC00-DFP-pdsc) or newer
 
 ## Hardware Used
 
-- [PIC32CM GC00 Curiosity Nano + Touch Evaluation Kit](https://www.microchip.com/en-us/development-tool/ev23z30a?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-clock-config-vscode-harmony-github&utm_bu=MCU08)
+- [PIC32CM GC00 Curiosity Nano + Touch Evaluation Kit](https://www.microchip.com/en-us/development-tool/ev23z30a?utm_source=GitHub&utm_medium=TextLink&utm_campaign=MCU8_PIC32CM-GC00&utm_content=pic32cmgc-cnano-rtc-periodic-vscode-harmony-github&utm_bu=MCU08)
 
    <img src="images/EV23Z30A.png" alt="Curiosity Nano Development Board" width="400">
 
@@ -54,42 +54,42 @@ The RTC continuously compares the counter value with the Compare register and wh
 
 ## Running the Example Project
 
-1. Connect the USB Type-C Debugger Connector of the PIC32CM GC00 Curiosity Nano board to a PC using a USB Type-C cable.
-2. If not already in your system, download and install the latest version of VS Code and the MPLAB Tools for VS Code extension.
-3. If not already in your system, download and install the XC32 C-Compiler v6.00 or newer.
-4. Clone or download this project from GitHub to your local machine.
-5. If downloaded as a `.zip` file, extract the files to a location as close as possible to the root directory (e.g., C:/) before moving to the next step.
-6. In VS Code, go to _File>Open Folder_. Navigate to the location where the project was extracted and select the `pic32cmgc-cnano-rtc-periodic-vscode-harmony` folder. Click the **Select Folder** button to open the project. The MPLAB extension will automatically detect it as an MPLAB project.
+1. Connect the USB Type-C Debugger connector of the PIC32CM GC00 Curiosity Nano board to a PC using a USB Type-C cable.
+2. If they are not already in the system, download and install the latest version of VS Code and MPLAB Tools for VS Code extension.
+3. If it is not already in the system, download and install the MPLAB XC32 C compiler v6.00 or newer.
+4. Clone or download this project from GitHub® to the local machine.
+5. If downloaded as a `.zip` file, extract the files to a location as close as possible to the root directory (for example, C:\\) before moving to the next step.
+6. In VS Code, go to _File>Open Folder_. Navigate to the location where the project was extracted and select the `pic32cmgc-cnano-rtc-periodic-vscode-harmony` folder. Click the **Select folder** button to open the project. The MPLAB extension will automatically detect it as an MPLAB project.
 
     **Figure 2.** Opening the VS Code® Project
 
     ![Open Project Window](images/OpenProject.png)
 
-7. Press CTRL + Shift + P to open the command palette. Type "MPLAB CMake: Clean and build" and select it. Choose the default configuration for building the project.
+7. Press CTRL+Shift+P to open the command palette. Type `MPLAB CMake: Clean and build` and select it. Choose the default configuration for building the project.
 
    **Figure 3.** Clean and Build Command
 
    ![Clean and Build](images/CleanAndBuild.png)
 
-   Wait for the build to finish. Verify that the terminal displays the message "CMake Build successful. (exit code 0)".
+   Wait for the build to finish. Verify that the terminal displays the message `CMake Build successful. (exit code 0)`.
 
    **Figure 4.** Build Successful
 
    ![Build Successful](images/BuildSuccessful.png)
 
-8. Press CTRL + Shift + P again. Type "MPLAB: Program device" and select it.
+8. Press CTRL+Shift+P again. Type `MPLAB: Program device` and select it.
 
    **Figure 5.** Program Device Command
 
    ![Program Device](images/ProgramDevice.png)
 
-9. Verify that the program is running (see Figure 6).
+9. Verify that the program is running (see figure below).
 
     **Figure 6.** Program Complete
 
     ![Program Complete](images/ProgrammingComplete.png)
 
-10. LED0 on the PIC32CM GC00 Curiosity Nano board is now toggling every ~250 ms. To verify the timing, the DEBUG GPIO 0 pin (PC03) is toggling simultaneously with LED0. To view the output, launch MPLAB Data Visualizer by pressing CTRL + Shift + P and typing `MPLAB: Data Visualizer` in the VS Code command palette.
+10. LED0 on the PIC32CM GC00 Curiosity Nano board is now toggling every ~250 ms. To verify the timing, the DEBUG GPIO 0 pin (PC03) is toggling simultaneously with LED0. To view the output, launch MPLAB Data Visualizer by pressing CTRL+Shift+P and typing `MPLAB: Data Visualizer` in the VS Code command palette.
 
     **Figure 7.** LED0 on the PIC32CM GC00 Curiosity Nano Board
 
@@ -109,7 +109,7 @@ The RTC continuously compares the counter value with the Compare register and wh
 
     ![Expected Output](images/Output.png)
 
-12. <a id="mplab-kit-information"></a>*(Optional)* To look up the details behind the settings used in this example, such as pin assignments, peripheral signal routing, and clock configuration, open the **MPLAB: Kit Information** tab by selecting the PIC32CM GC00 Curiosity Nano + Touch kit in the MPLAB view of the VS Code side bar.
+12. <a id="mplab-kit-information"></a>*(Optional)* To look up the details behind the settings used in this example, such as pin assignments, peripheral signal routing, and clock configuration, open the **MPLAB: Kit Information** tab by selecting the PIC32CM GC00 Curiosity Nano + Touch in the MPLAB view of the VS Code sidebar.
 
     **Figure 11.** MPLAB® Tools
 
@@ -121,7 +121,7 @@ The RTC continuously compares the counter value with the Compare register and wh
 
 ## MPLAB® Code Configurator (MCC) Project Configuration
 
-This example project is preconfigured to work out-of-the-box. To view or verify the configuration of the individual components of the application, the example project can be opened by launching MCC and opening the MCC configuration.
+This example project is preconfigured to work out of the box. To view or verify the configuration of the individual components of the application, the example project can be opened by launching MCC and opening its configuration.
 
 ### Clock Configuration
 
@@ -133,7 +133,7 @@ Open the Clock Configurator tool from the Plugins section in the **Project Graph
 
 ### Pin Configuration
 
-Open the Pin Configurator tool from the Plugins section in the **Project Graph** tab to verify that the following pins are configured as indicated in the Pin Settings table.
+Open the Pin Configurator tool from the Plugins section in the **Project Graph** tab to verify that the following pins are configured as indicated in the following table.
 
 **Table 1.** PIC32CM GC00 Curiosity Nano Board Pin Configuration
 
@@ -146,7 +146,7 @@ For the pin allocations of the board, refer to the Kit Pinout Viewer or the [Kit
 
 ### RTC Configuration
 
-In the **Project Graph** tab, click the RTC block to open the RTC Configuration window and verify that the RTC is configured as shown below.
+In the **Project Graph** tab, click the RTC block to open the RTC Configuration window and verify that the RTC is configured as shown in the figure below.
 
 **Figure 14.** RTC Configuration
 
@@ -195,11 +195,11 @@ void Timeout_Handler(RTC_TIMER32_INT_MASK intCause, uintptr_t context)
 
 ## Conclusion
 
-At its most basic level, the RTC peripheral can be used to generate a periodic signal that triggers events, or simply to mark the passage of a set amount of time. Using MCC Harmony further simplifies the RTC configuration and software application development, enabling this use case to be implemented as efficiently as possible.
+At its most basic level, the RTC peripheral can generate a periodic signal to trigger events or simply track the passage of a defined amount of time. Using MCC Harmony further simplifies the RTC configuration and software application development, enabling this use case to be implemented as efficiently as possible.
 
 ## Related Projects
 
-For more ways to use the RTC peripheral, check out the other RTC example projects:
+For additional ways to use the RTC peripheral, check out the other RTC example projects:
 
 - [Using the RTC as an Alarm Timer for PIC32CM GC Devices](https://github.com/microchip-pic-avr-examples/pic32cmgc-cnano-rtc-alarm-vscode-harmony.git) 
 - [Using the RTC for Tamper Detection With PIC32CM GC Devices](https://github.com/microchip-pic-avr-examples/pic32cmgc-cnano-rtc-tamper-vscode-harmony.git)
